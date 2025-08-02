@@ -1,0 +1,666 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --forest-green: #2d5016;
+    --dark-green: #1a3009;
+    --light-green: #4a7c59;
+    --earth-brown: #8b4513;
+    --wood-brown: #d2691e;
+    --stone-gray: #696969;
+    --water-blue: #4682b4;
+    --fire-red: #dc143c;
+    --gold-yellow: #ffd700;
+    --text-light: #f5f5dc;
+    --text-dark: #2f4f4f;
+    --danger-red: #ff4444;
+    --warning-orange: #ff8c00;
+    --success-green: #32cd32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--forest-green) 100%);
+    color: var(--text-light);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Game Container */
+.game-container {
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "game sidebar"
+        "controls controls";
+    grid-template-columns: 1fr 350px;
+    grid-template-rows: 80px 1fr 60px;
+    height: 100vh;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="wood" patternUnits="userSpaceOnUse" width="10" height="10"><rect width="10" height="10" fill="%23654321"/><path d="M0,5 L10,5" stroke="%23543221" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23wood)" opacity="0.1"/></svg>');
+}
+
+/* Game Header */
+.game-header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    background: linear-gradient(135deg, rgba(45, 80, 22, 0.9), rgba(26, 48, 9, 0.9));
+    border-bottom: 3px solid var(--wood-brown);
+    backdrop-filter: blur(10px);
+}
+
+.game-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-yellow);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.day-counter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 2px solid var(--gold-yellow);
+}
+
+.day-label {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.day-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-yellow);
+    text-shadow: 0 0 10px var(--gold-yellow);
+}
+
+.time-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-bar {
+    width: 150px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--wood-brown);
+}
+
+.time-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-yellow), var(--warning-orange), var(--dark-green));
+    transition: width 0.5s ease;
+    width: 25%;
+}
+
+.time-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Game Screen */
+.game-screen {
+    grid-area: game;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at center, var(--forest-green) 0%, var(--dark-green) 100%);
+    border: 3px solid var(--wood-brown);
+    margin: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    border-radius: 7px;
+    background: linear-gradient(180deg, #87CEEB 0%, #98FB98 30%, #228B22 100%);
+    cursor: crosshair;
+}
+
+/* Game UI Overlays */
+.game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: all;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.screen-content {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(45, 80, 22, 0.95), rgba(26, 48, 9, 0.95));
+    border: 3px solid var(--wood-brown);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 600px;
+}
+
+.screen-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold-yellow);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.screen-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 30px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+/* Instructions */
+.instructions {
+    text-align: left;
+    margin-top: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--wood-brown);
+}
+
+.instructions h3 {
+    color: var(--gold-yellow);
+    margin-bottom: 15px;
+    font-family: 'Cinzel', serif;
+}
+
+.instructions ul {
+    list-style-position: inside;
+    color: var(--text-light);
+}
+
+.instructions li {
+    margin-bottom: 8px;
+    padding-left: 10px;
+}
+
+/* Game Buttons */
+.game-btn {
+    padding: 12px 25px;
+    margin: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-btn.primary {
+    background: linear-gradient(135deg, var(--wood-brown), var(--earth-brown));
+    color: var(--text-light);
+    border: 2px solid var(--gold-yellow);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.game-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+    background: linear-gradient(135deg, var(--earth-brown), var(--wood-brown));
+}
+
+.game-btn.secondary {
+    background: transparent;
+    color: var(--light-green);
+    border: 2px solid var(--light-green);
+}
+
+.game-btn.secondary:hover {
+    background: var(--light-green);
+    color: var(--text-light);
+    transform: translateY(-2px);
+}
+
+/* Survival Stats */
+.survival-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    gap: 20px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-yellow);
+    text-shadow: 0 0 10px var(--gold-yellow);
+}
+
+/* Survival Panel */
+.survival-panel {
+    grid-area: sidebar;
+    background: linear-gradient(135deg, rgba(45, 80, 22, 0.9), rgba(26, 48, 9, 0.9));
+    border-left: 3px solid var(--wood-brown);
+    padding: 20px;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold-yellow);
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 2px solid var(--wood-brown);
+    padding-bottom: 8px;
+}
+
+/* Vital Stats */
+.vital-stats {
+    margin-bottom: 25px;
+}
+
+.vital {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--wood-brown);
+}
+
+.vital-icon {
+    font-size: 1.2rem;
+    width: 25px;
+    text-align: center;
+}
+
+.vital-bar {
+    flex: 1;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.vital-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 5px;
+}
+
+.vital-fill.hunger {
+    background: linear-gradient(90deg, var(--danger-red), var(--warning-orange), var(--success-green));
+}
+
+.vital-fill.thirst {
+    background: linear-gradient(90deg, var(--danger-red), var(--warning-orange), var(--water-blue));
+}
+
+.vital-fill.energy {
+    background: linear-gradient(90deg, var(--danger-red), var(--gold-yellow), var(--success-green));
+}
+
+.vital-fill.health {
+    background: linear-gradient(90deg, var(--danger-red), var(--warning-orange), var(--success-green));
+}
+
+.vital-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    opacity: 0.9;
+    min-width: 50px;
+}
+
+/* Inventory */
+.inventory-section {
+    margin-bottom: 25px;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.inventory-slot {
+    aspect-ratio: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--stone-gray);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.inventory-slot:hover {
+    border-color: var(--gold-yellow);
+    background: rgba(218, 165, 32, 0.1);
+}
+
+.inventory-slot.occupied {
+    border-color: var(--light-green);
+    background: rgba(74, 124, 89, 0.2);
+}
+
+.item-icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+.item-count {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 1px 4px;
+    border-radius: 3px;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+}
+
+/* Crafting */
+.crafting-section {
+    margin-bottom: 20px;
+}
+
+.crafting-recipes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.recipe {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--wood-brown);
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.recipe:hover {
+    background: rgba(74, 124, 89, 0.2);
+    border-color: var(--light-green);
+}
+
+.recipe.available {
+    border-color: var(--success-green);
+}
+
+.recipe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.recipe-name {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.recipe-result {
+    font-size: 1.2rem;
+}
+
+.recipe-requirements {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+/* Action Messages */
+.action-messages {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.action-message {
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--text-light);
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--success-green);
+    animation: slideIn 0.3s ease, fadeOut 0.5s ease 2.5s forwards;
+    backdrop-filter: blur(5px);
+}
+
+.action-message.warning {
+    border-left-color: var(--warning-orange);
+}
+
+.action-message.danger {
+    border-left-color: var(--danger-red);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Controls Panel */
+.controls-panel {
+    grid-area: controls;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, rgba(45, 80, 22, 0.9), rgba(26, 48, 9, 0.9));
+    border-top: 3px solid var(--wood-brown);
+    backdrop-filter: blur(10px);
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--wood-brown);
+    border-radius: 8px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+}
+
+.control-btn:hover {
+    background: rgba(74, 124, 89, 0.3);
+    border-color: var(--light-green);
+    transform: translateY(-2px);
+}
+
+.control-btn .icon {
+    font-size: 1.2rem;
+}
+
+.control-btn .label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* Weather Overlay */
+.weather-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 500;
+}
+
+.weather-overlay.rain::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="10" y1="0" x2="5" y2="20" stroke="%234682b4" stroke-width="1" opacity="0.5"/><line x1="30" y1="0" x2="25" y2="20" stroke="%234682b4" stroke-width="1" opacity="0.5"/><line x1="50" y1="0" x2="45" y2="20" stroke="%234682b4" stroke-width="1" opacity="0.5"/><line x1="70" y1="0" x2="65" y2="20" stroke="%234682b4" stroke-width="1" opacity="0.5"/><line x1="90" y1="0" x2="85" y2="20" stroke="%234682b4" stroke-width="1" opacity="0.5"/></svg>');
+    animation: rain 0.5s linear infinite;
+}
+
+.weather-overlay.snow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="2" fill="white" opacity="0.7"/><circle cx="30" cy="20" r="1.5" fill="white" opacity="0.7"/><circle cx="50" cy="15" r="2" fill="white" opacity="0.7"/><circle cx="70" cy="25" r="1" fill="white" opacity="0.7"/><circle cx="90" cy="5" r="1.5" fill="white" opacity="0.7"/></svg>');
+    animation: snow 2s linear infinite;
+}
+
+@keyframes rain {
+    0% { transform: translateY(-100px); }
+    100% { transform: translateY(100vh); }
+}
+
+@keyframes snow {
+    0% { transform: translateY(-100px) translateX(0); }
+    100% { transform: translateY(100vh) translateX(20px); }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .game-container {
+        grid-template-columns: 1fr 300px;
+    }
+    
+    .game-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .game-container {
+        grid-template-areas: 
+            "header"
+            "game"
+            "sidebar"
+            "controls";
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px 1fr 200px 50px;
+    }
+    
+    .game-header {
+        padding: 0 15px;
+    }
+    
+    .game-title {
+        font-size: 1.2rem;
+    }
+    
+    .survival-panel {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 15px;
+    }
+    
+    .vital-stats, .inventory-section, .crafting-section {
+        min-width: 200px;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        grid-template-rows: 50px 1fr 150px 40px;
+    }
+    
+    .screen-title {
+        font-size: 1.8rem;
+    }
+    
+    .survival-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

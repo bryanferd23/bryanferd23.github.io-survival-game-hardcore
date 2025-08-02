@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wilderness Survival - Survive the Wild</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1 class="game-title">WILDERNESS SURVIVAL</h1>
+            <div class="day-counter">
+                <span class="day-label">Day</span>
+                <span id="dayCount" class="day-number">1</span>
+            </div>
+            <div class="time-indicator">
+                <div class="time-bar">
+                    <div id="timeProgress" class="time-fill"></div>
+                </div>
+                <span id="timeOfDay" class="time-text">Morning</span>
+            </div>
+        </header>
+
+        <!-- Game Screen -->
+        <div class="game-screen">
+            <canvas id="gameCanvas" width="1000" height="600"></canvas>
+            
+            <!-- Game UI -->
+            <div class="game-ui">
+                <!-- Start Screen -->
+                <div id="startScreen" class="screen active">
+                    <div class="screen-content">
+                        <h2 class="screen-title">SURVIVE THE WILDERNESS</h2>
+                        <p class="screen-subtitle">Gather resources, craft tools, and survive as long as you can</p>
+                        <button id="startBtn" class="game-btn primary">START SURVIVAL</button>
+                        <div class="instructions">
+                            <h3>How to Play:</h3>
+                            <ul>
+                                <li>Move with WASD or Arrow Keys</li>
+                                <li>Left Click to gather resources</li>
+                                <li>Right Click to place items</li>
+                                <li>Manage your hunger, thirst, and energy</li>
+                                <li>Survive the dangers of the wild</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div id="gameOverScreen" class="screen">
+                    <div class="screen-content">
+                        <h2 class="screen-title">GAME OVER</h2>
+                        <div class="survival-stats">
+                            <div class="stat">
+                                <span class="stat-label">Days Survived</span>
+                                <span id="finalDays" class="stat-value">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Best Survival</span>
+                                <span id="bestDays" class="stat-value">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Cause of Death</span>
+                                <span id="deathCause" class="stat-value">Unknown</span>
+                            </div>
+                        </div>
+                        <button id="restartBtn" class="game-btn primary">TRY AGAIN</button>
+                        <button id="menuBtn" class="game-btn secondary">MAIN MENU</button>
+                    </div>
+                </div>
+
+                <!-- Pause Screen -->
+                <div id="pauseScreen" class="screen">
+                    <div class="screen-content">
+                        <h2 class="screen-title">PAUSED</h2>
+                        <button id="resumeBtn" class="game-btn primary">RESUME</button>
+                        <button id="exitBtn" class="game-btn secondary">EXIT TO MENU</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Survival Stats -->
+        <div class="survival-panel">
+            <div class="vital-stats">
+                <div class="vital">
+                    <div class="vital-icon">🍖</div>
+                    <div class="vital-bar">
+                        <div id="hungerBar" class="vital-fill hunger"></div>
+                    </div>
+                    <span class="vital-label">Hunger</span>
+                </div>
+                <div class="vital">
+                    <div class="vital-icon">💧</div>
+                    <div class="vital-bar">
+                        <div id="thirstBar" class="vital-fill thirst"></div>
+                    </div>
+                    <span class="vital-label">Thirst</span>
+                </div>
+                <div class="vital">
+                    <div class="vital-icon">⚡</div>
+                    <div class="vital-bar">
+                        <div id="energyBar" class="vital-fill energy"></div>
+                    </div>
+                    <span class="vital-label">Energy</span>
+                </div>
+                <div class="vital">
+                    <div class="vital-icon">❤️</div>
+                    <div class="vital-bar">
+                        <div id="healthBar" class="vital-fill health"></div>
+                    </div>
+                    <span class="vital-label">Health</span>
+                </div>
+            </div>
+
+            <!-- Inventory -->
+            <div class="inventory-section">
+                <h3 class="section-title">Inventory</h3>
+                <div class="inventory-grid" id="inventoryGrid">
+                    <!-- Inventory slots will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Crafting -->
+            <div class="crafting-section">
+                <h3 class="section-title">Crafting</h3>
+                <div class="crafting-recipes" id="craftingRecipes">
+                    <!-- Crafting recipes will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Messages -->
+        <div id="actionMessages" class="action-messages"></div>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <button id="pauseBtn" class="control-btn">
+                <span class="icon">⏸</span>
+                <span class="label">Pause</span>
+            </button>
+            <button id="helpBtn" class="control-btn">
+                <span class="icon">❓</span>
+                <span class="label">Help</span>
+            </button>
+            <button id="soundBtn" class="control-btn">
+                <span class="icon">🔊</span>
+                <span class="label">Sound</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Weather Effects -->
+    <div id="weatherOverlay" class="weather-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
